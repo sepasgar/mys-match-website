@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- SEO:HEAD — scripts/build-seo-pages.mjs swaps this block for each event's
+     own title, description, canonical, Open Graph and schema.org Event data
+     when it writes the static copy at /events/<slug>/ (SEO, Nov 2026). -->
 <title>Event — MysMatch</title>
 <meta name="description" content="Register for this MysMatch event.">
+<meta name="robots" content="noindex"><!-- query-string detail page; the static /events/<slug>/ copy is the indexed one -->
+<!-- /SEO:HEAD -->
 <meta name="theme-color" content="#0F1020">
-<meta name="robots" content="noindex"><!-- query-string detail page; the listing is the canonical index -->
 <link rel="icon" type="image/png" href="/logo-512.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,7 +151,11 @@
   <div class="hero-stack">
     <div class="hero-head">
       <a href="/events/" class="back">← All events</a>
+      <!-- SEO:STATE — the static copy puts the event's text here, so search and
+           AI crawlers that don't run JavaScript still read it; the script below
+           hides it once the live page has loaded. -->
       <div id="state" class="center-state">Loading event…</div>
+      <!-- /SEO:STATE -->
       <div id="ev-head" hidden></div>
     </div>
   </div>
@@ -290,7 +298,9 @@
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const stateEl = document.getElementById('state');
       const eventEl = document.getElementById('event');
-      const id = new URLSearchParams(location.search).get('id');
+      // Static copies (/events/<slug>/, Nov 2026) carry the id on <html data-id>;
+      // the old event.html?id= links keep working.
+      const id = document.documentElement.getAttribute('data-id') || new URLSearchParams(location.search).get('id');
 
       if (!id) { stateEl.textContent = 'No event specified.'; return; }
       if (!window.MM) { stateEl.textContent = 'Could not connect. Please try again later.'; return; }

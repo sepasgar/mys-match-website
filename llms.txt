@@ -1,0 +1,34 @@
+# MysMatch
+
+> MysMatch is a free iOS and Android app for university students. It helps students find study partners and classmates in their own program and semester, and lists student events, student perks (discounts) and student jobs in their city. It is not a dating app.
+
+- Who it is for: university students (Bachelor, Master, PhD, single-cycle programs such as medicine or law, preparatory year / Studienkolleg, vocational training / Ausbildung).
+- How it works: students sign up with their university, program and study level; the app shows students from the same program and level; they send a connection request and can chat once it is accepted. Profiles are visible only to signed-in users, and students can hide their profile at any time.
+- Where: open to students of any university. Most active at RWTH Aachen (Germany). Student events and perks are listed in Aachen, Milan, Dresden, Berlin, Darmstadt and Bologna, among others.
+- Price: free. Student perks from local partners are free to use.
+- Languages: English, German, Italian, Spanish, Turkish, Persian.
+- Organizations: student associations, companies and local businesses can create an organization account to post events, student jobs and perks.
+
+## Main pages
+
+- [Home](https://www.mysmatch.com/): what MysMatch is, how it works, FAQ
+- [Student events](https://www.mysmatch.com/events/): upcoming student events; each event has its own page with date, place, price and registration
+- [Student jobs](https://www.mysmatch.com/jobs/): open student jobs, internships and working-student positions; apply in the app
+- [For organizations](https://www.mysmatch.com/organizations/): post events, jobs and perks
+- [Support](https://www.mysmatch.com/support/)
+- [Privacy policy](https://www.mysmatch.com/privacy-policy/)
+- [Terms](https://www.mysmatch.com/terms/)
+
+## Download
+
+- [App Store (iPhone)](https://apps.apple.com/gb/app/mysmatch/id6762192785)
+- [Google Play (Android)](https://play.google.com/store/apps/details?id=com.mysmatch.app)
+
+## Optional
+
+- [German website](https://www.mysmatch.com/de/)
+- [Italian website](https://www.mysmatch.com/it/)
+- [Spanish website](https://www.mysmatch.com/es/)
+- [Turkish website](https://www.mysmatch.com/tr/)
+- [Instagram](https://www.instagram.com/mysmatch.official/)
+- [LinkedIn](https://www.linkedin.com/company/mysmatch)

@@ -4,10 +4,14 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- SEO:HEAD — scripts/build-seo-pages.mjs swaps this block for each event's
+     own title, description, canonical, Open Graph and schema.org Event data
+     when it writes the static copy at /events/<slug>/ (SEO, Nov 2026). -->
 <title>Event — MysMatch</title>
 <meta content="Melde dich für dieses MysMatch-Event an." name="description"/>
+<meta content="noindex" name="robots"/><!-- query-string detail page; the static /events/<slug>/ copy is the indexed one -->
+<!-- /SEO:HEAD -->
 <meta content="#0F1020" name="theme-color"/>
-<meta content="noindex" name="robots"/><!-- query-string detail page; the listing is the canonical index -->
 <link href="/logo-512.png" rel="icon" type="image/png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -145,7 +149,11 @@
 <div class="hero-stack">
 <div class="hero-head">
 <a class="back" href="/de/events/">← Alle Events</a>
+<!-- SEO:STATE — the static copy puts the event's text here, so search and
+           AI crawlers that don't run JavaScript still read it; the script below
+           hides it once the live page has loaded. -->
 <div class="center-state" id="state">Event wird geladen…</div>
+<!-- /SEO:STATE -->
 <div hidden="" id="ev-head"></div>
 </div>
 </div>
@@ -282,7 +290,9 @@
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const stateEl = document.getElementById('state');
       const eventEl = document.getElementById('event');
-      const id = new URLSearchParams(location.search).get('id');
+      // Static copies (/events/<slug>/, Nov 2026) carry the id on <html data-id>;
+      // the old event.html?id= links keep working.
+      const id = document.documentElement.getAttribute('data-id') || new URLSearchParams(location.search).get('id');
 
       if (!id) { stateEl.textContent = 'Kein Event angegeben.'; return; }
       if (!window.MM) { stateEl.textContent = 'Keine Verbindung. Bitte versuch es später erneut.'; return; }

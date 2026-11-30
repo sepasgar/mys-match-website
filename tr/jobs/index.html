@@ -158,6 +158,10 @@
 <div>
 <div class="state" id="jobs-loading"><span>İşler yükleniyor…</span></div>
 <div class="rows" hidden="" id="jobs-list"></div>
+<!-- SEO:LIST — plain links to every job page for crawlers without JavaScript
+           (search + AI bots); written by scripts/build-seo-pages.mjs. Don't edit by hand. -->
+<noscript><ul><li><a href="/jobs/photography-model-92242dd9/">Photography Model — MysMatch Official, Aachen</a></li><li><a href="/jobs/marketing-specialist-3db94cbc/">Marketing Specialist — MysMatch Official, Aachen</a></li><li><a href="/jobs/initiative-application-2398b4ff/">Initiative Application — MysMatch Official</a></li><li><a href="/jobs/founding-member-chief-technology-officer-cto-a19f551b/">Founding Member – Chief Technology Officer (CTO) — MysMatch Official, Aachen</a></li><li><a href="/jobs/influencer-brand-ambassador-005cf1df/">Influencer / Brand Ambassador — MysMatch Official</a></li><li><a href="/jobs/event-organizer-bc14064a/">Event organizer — MysMatch Official, Aachen</a></li><li><a href="/jobs/deal-maker-negotiator-efc8467a/">Deal maker - Negotiator — MysMatch Official</a></li><li><a href="/jobs/working-student-content-creator-b1e3f21c/">Working student - Content creator — MysMatch Official</a></li></ul></noscript>
+<!-- /SEO:LIST -->
 <div class="state" hidden="" id="jobs-empty"><span>Şu anda listelenen iş yok. Yakında tekrar bak; uygulamada düzenli olarak yeni ilanlar paylaşılıyor.</span></div>
 <div class="state" hidden="" id="jobs-nomatch">
 <span>Bu filtrelere uyan pozisyon henüz yok.</span>
@@ -261,7 +265,7 @@
     var tile = '<span class="logo-tile" style="background:' + TINTS[i % TINTS.length] + '">'
       + (logoUrl ? '<img src="' + esc(logoUrl) + '" alt="" loading="lazy">' : esc(initials(j.company))) + '</span>';
     var loc = [cityOf(j), j.country].filter(Boolean).join(', ');
-    return '<a class="row" data-reveal href="/tr/jobs/job.html?id=' + encodeURIComponent(j.id) + '">'
+    return '<a class="row" data-reveal href="' + (seoPages.jobs[j.id] || '/tr/jobs/job.html?id=' + encodeURIComponent(j.id)) + '">'
       + '<div class="row-l">' + tile + '<div class="row-txt"><span class="row-title">' + esc(j.title) + '</span>'
       + '<span class="row-org">' + esc(j.company) + (j.org_verified ? ' <b title="Verified organization">✓</b>' : '') + '</span></div></div>'
       + '<div class="row-r"><span class="type-pill">' + esc(MM.jobTypeLabel(j)) + '</span>'
@@ -295,7 +299,16 @@
   document.getElementById('clear-filters').addEventListener('click', function () { state = { type: '', city: '' }; render(); });
 
   if (!window.MM) { loading.firstChild.textContent = 'İşler yüklenemedi.'; return; }
-  MM.listJobs().then(function (data) {
+  // Static, indexable copy of each job (/jobs/<slug>/, Nov 2026, see
+  // scripts/build-seo-pages.mjs); new jobs without one yet keep the ?id= link.
+  // Static pages are English, so the translated listings keep linking to
+  // their own-language detail page.
+  var seoPages = { events: {}, jobs: {} };
+  Promise.all([
+    fetch('/seo-pages.json').then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) { if (m && m.jobs && document.documentElement.lang === 'en') seoPages = m; }).catch(function () {}),
+    MM.listJobs(),
+  ]).then(function (res) { return res[1]; }).then(function (data) {
     jobs = data || [];
     loading.hidden = true;
     buildFilters();

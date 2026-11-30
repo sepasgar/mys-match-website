@@ -19,7 +19,10 @@
 <!-- WHY study-first wording everywhere (title, descriptions, hero): "match your vibe" / "find your match"
      made Google and the app stores file MysMatch under dating. Brand playbook: say "study" first.
      No "verified students" anywhere: we don't check student status (emails aren't evaluated). -->
-<title>MysMatch — Yalnız Çalışma</title>
+<!-- SEO (Nov 2026): the title is what Google shows and matches searches on; it names
+     what people type ("study partners", "classmates", "university") instead of only
+     the slogan, which stays in og:title and the hero. -->
+<title>MysMatch — Üniversitende ders çalışma ve sınıf arkadaşı bul</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="MysMatch, üniversite öğrencilerinin kendi bölümlerinde ve dönemlerinde çalışma arkadaşları ve sınıf arkadaşları bulmasına yardımcı olur; ayrıca kampüs etkinlikleri ve öğrenci işleri. Ücretsiz." name="description"/>
 <meta content="#0F1020" name="theme-color"/>
@@ -275,6 +278,20 @@
   .safety{ background:linear-gradient(160deg,#F2F3FF 0%,#F8F2FF 55%,#FDF2F8 100%); }
   .safety .in{ display:flex; flex-direction:column; gap:clamp(56px,6vw,112px); }
   .safety .h2{ max-width:12ch; }
+  /* FAQ (SEO, Nov 2026): plain questions people and AI assistants ask about MysMatch;
+     visible text so search engines can quote it. <details> works without JavaScript. */
+  .faq{ background:#fff; }
+  .faq .in{ display:flex; flex-direction:column; gap:clamp(40px,4vw,72px); }
+  .faq .h2{ max-width:12ch; }
+  .faq-list{ border-top:1px solid var(--line); }
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-item summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:24px;
+    padding:clamp(20px,2vw,30px) 0; font-size:clamp(19px,1.6vw,26px); font-weight:600; letter-spacing:-0.02em; color:var(--ink); }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:"+"; flex-shrink:0; font-weight:400; font-size:1.3em; line-height:1; color:var(--violet); transition:transform .2s; }
+  .faq-item[open] summary::after{ transform:rotate(45deg); }
+  .faq-item p{ max-width:70ch; padding:0 0 clamp(20px,2vw,30px); font-size:clamp(16px,1.2vw,19px); line-height:1.65; color:var(--ink-2); }
+  .faq-item p a{ color:var(--violet); text-decoration:underline; text-underline-offset:3px; }
   .safe-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:clamp(16px,1.6vw,28px); }
   .safe-card{ background:#fff; border-radius:40px; padding:clamp(28px,3.4vw,64px); display:flex; flex-direction:column; gap:20px; min-height:clamp(320px,30vw,520px); }
   .safe-card .kicker{ color:var(--violet); }
@@ -599,6 +616,10 @@ html.intro-seen .intro{ display:none; }
 /* Postal address in the footer (owner, 2026-10-19); always left-to-right, also on the Persian pages. */
 .foot-addr{ direction:ltr; unicode-bidi:isolate; }
 </style>
+<!-- Structured data (SEO, Nov 2026): tells Google and AI assistants what MysMatch is
+     (organisation, free iOS/Android app, official profiles). No ratings here on purpose:
+     Google only allows real, visible review data. -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.mysmatch.com/#org", "name": "MysMatch", "url": "https://www.mysmatch.com/", "logo": "https://www.mysmatch.com/logo-512.png", "description": "MysMatch is a free app that helps university students find study partners and classmates in their own program and semester, plus student events, perks and jobs.", "sameAs": ["https://www.instagram.com/mysmatch.official/", "https://www.linkedin.com/company/mysmatch", "https://www.tiktok.com/@mysmatch.official", "https://apps.apple.com/gb/app/mysmatch/id6762192785", "https://play.google.com/store/apps/details?id=com.mysmatch.app"]}, {"@context": "https://schema.org", "@type": "MobileApplication", "name": "MysMatch", "operatingSystem": "iOS, Android", "applicationCategory": "EducationalApplication", "url": "https://www.mysmatch.com/", "description": "Find study partners and classmates in your own program and semester, join student events, get student perks and find student jobs.", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"}, "publisher": {"@id": "https://www.mysmatch.com/#org"}, "downloadUrl": ["https://apps.apple.com/gb/app/mysmatch/id6762192785", "https://play.google.com/store/apps/details?id=com.mysmatch.app"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "MysMatch", "url": "https://www.mysmatch.com/", "publisher": {"@id": "https://www.mysmatch.com/#org"}}]</script>
 <!-- Website statistics (Nov 2026): own cookieless counter, replaces Plausible (js/mm.js). -->
 <script defer="" src="/js/mm.js"></script>
 <!-- i18n:head -->
@@ -803,14 +824,61 @@ html.intro-seen .intro{ display:none; }
 </div>
 <div class="safe-card" data-reveal="">
 <span class="kicker">/ 02</span>
-<h3>Uçtan uca gizlilik</h3>
-<p>Verilerin sana ait. Bilgilerini asla satmıyor ve üçüncü taraflarla paylaşmıyoruz.</p>
+<!-- WHY renamed (owner, 2026-11-30): "end-to-end" means end-to-end encrypted chat, which we don't have. -->
+<h3>Verilerin sana ait</h3>
+<p>Bilgilerini asla satmıyor ve üçüncü taraflarla paylaşmıyoruz.</p>
 </div>
 <div class="safe-card" data-reveal="">
 <span class="kicker">/ 03</span>
 <h3>Sıfır tolerans</h3>
 <p>Taciz, nefret söylemi ve uygunsuz davranış hesabın derhal kaldırılmasıyla sonuçlanır.</p>
 </div>
+</div>
+</div>
+</section>
+<!-- ════════ FAQ ════════ -->
+<!-- SEO (Nov 2026): short factual answers; keep them true when the app changes. -->
+<section class="sheet faq" id="faq">
+<div class="in">
+<div class="sec-head">
+<div class="sec-head-l">
+<div class="kicker">/ SSS</div>
+<h2 class="h2" data-reveal="">Sorular <span class="dim">&amp; cevaplar.</span></h2>
+</div>
+</div>
+<div class="faq-list">
+<details class="faq-item">
+<summary>MysMatch nedir?</summary>
+<p>MysMatch üniversite öğrencileri için ücretsiz bir uygulamadır. Kendi bölümünde ve döneminde ders çalışma ve sınıf arkadaşları bulmana yardım eder; şehrindeki öğrenci etkinliklerini, indirimleri ve öğrenci işlerini gösterir.</p>
+</details>
+<details class="faq-item">
+<summary>MysMatch ücretsiz mi?</summary>
+<p>Evet. MysMatch iPhone ve Android'de ücretsizdir. Yerel partnerlerin öğrenci indirimlerini kullanmak da ücretsizdir.</p>
+</details>
+<details class="faq-item">
+<summary>Bölümümde ders çalışma arkadaşını nasıl bulurum?</summary>
+<p>Üniversiten, bölümün ve öğrenim seviyenle kaydol. MysMatch sana aynı bölüm ve seviyedeki öğrencileri gösterir; bağlantı isteği gönderirsin ve kabul edilince sohbet edebilirsiniz.</p>
+</details>
+<details class="faq-item">
+<summary>MysMatch bir flört uygulaması mı?</summary>
+<p>Hayır. MysMatch ders çalışmak ve sınıf arkadaşlarıyla tanışmak içindir: çalışma arkadaşı bulmak, not paylaşmak, sınavlara birlikte hazırlanmak ve öğrenci etkinliklerine gitmek.</p>
+</details>
+<details class="faq-item">
+<summary>MysMatch hangi üniversitelerde ve şehirlerde var?</summary>
+<p>Her üniversiteden öğrenci katılabilir. MysMatch en çok RWTH Aachen'da aktiftir; uygulama Aachen, Milano, Dresden, Berlin, Darmstadt ve Bologna gibi şehirlerde öğrenci etkinlikleri ve indirimleri gösterir. <a href="/tr/events/">Yaklaşan etkinlikleri gör</a>.</p>
+</details>
+<details class="faq-item">
+<summary>Profilimi kimler görebilir?</summary>
+<p>Yalnızca uygulamaya giriş yapmış kişiler. Sen ya da bir bağlantın profil bağlantını paylaşırsa, onu uygulama olmadan açan kişi yalnızca adını, bölümünü ve üniversiteni görür. Profilini istediğin zaman gizleyebilir, kiminle bağlantı kuracağına sen karar verirsin.</p>
+</details>
+<details class="faq-item">
+<summary>Öğrenci kulüpleri ve şirketler MysMatch'te paylaşım yapabilir mi?</summary>
+<p>Evet. Öğrenci kulüpleri, şirketler ve yerel işletmeler bir kurum hesabı açarak etkinlik, öğrenci işi ve indirim yayınlayabilir. <a href="/tr/organizations/">Kurumlar için</a>.</p>
+</details>
+<details class="faq-item">
+<summary>Uygulama hangi dillerde?</summary>
+<p>İngilizce, Almanca, İtalyanca, İspanyolca, Türkçe ve Farsça.</p>
+</details>
 </div>
 </div>
 </section>

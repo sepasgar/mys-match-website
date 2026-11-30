@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO:HEAD — scripts/build-seo-pages.mjs swaps this block for each job's
+       own title, description, canonical, Open Graph and schema.org JobPosting
+       when it writes the static copy at /jobs/<slug>/ (SEO, Nov 2026). -->
   <title>Job — MysMatch</title>
   <meta name="description" content="Student job on MysMatch. Apply in the MysMatch app.">
-  <meta name="theme-color" content="#0F1020">
   <!-- Unlike events/event.html this page must stay indexable: Google for Jobs
        only lists postings whose detail page can be indexed. The JobPosting
        JSON-LD is injected by the script below once the job has loaded. -->
   <link rel="canonical" id="canonical" href="https://www.mysmatch.com/jobs/">
+  <!-- /SEO:HEAD -->
+  <meta name="theme-color" content="#0F1020">
   <link rel="icon" type="image/png" href="/logo-512.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,7 +94,10 @@
   <div class="hero-stack">
     <div class="hero-head">
       <a href="/jobs/" class="back">← All jobs</a>
+      <!-- SEO:STATE — the static copy puts the job's text here for crawlers
+           that don't run JavaScript; hidden once the live page has loaded. -->
       <div id="state" class="center-state">Loading job…</div>
+      <!-- /SEO:STATE -->
       <div id="job-head" hidden></div>
     </div>
   </div>
@@ -154,7 +161,10 @@
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const stateEl = document.getElementById('state');
       const jobEl = document.getElementById('job');
-      const id = new URLSearchParams(location.search).get('id');
+      // Static copies (/jobs/<slug>/, Nov 2026) carry the id on <html data-id>;
+      // the old job.html?id= links keep working.
+      const id = document.documentElement.getAttribute('data-id') || new URLSearchParams(location.search).get('id');
+      const isStatic = document.documentElement.hasAttribute('data-id');
 
       if (!id) { stateEl.textContent = 'No job specified.'; return; }
       if (!window.MM) { stateEl.textContent = 'Could not connect. Please try again later.'; return; }
@@ -165,7 +175,9 @@
       MM.getJob(id).then((j) => {
         if (!j) { stateEl.innerHTML = 'This job is no longer available.<br><a href="/jobs/">See all jobs</a>'; return; }
         render(j);
-        addStructuredData(j);
+        // The static copy already has the JobPosting data in its HTML; adding it
+        // again would give Google two copies of the same posting.
+        if (!isStatic) addStructuredData(j);
       }).catch((err) => { console.error(err); stateEl.textContent = 'Could not load this job.'; });
 
       function render(j) {
@@ -176,7 +188,16 @@
         document.title = j.title + ' at ' + j.company + ' — MysMatch Jobs';
         const metaDesc = document.querySelector('meta[name="description"]');
         if (metaDesc) metaDesc.setAttribute('content', (typeLabel + ' · ' + j.company + (loc ? ' · ' + loc : '') + '. Apply in the MysMatch app.').slice(0, 300));
-        document.getElementById('canonical').setAttribute('href', 'https://www.mysmatch.com/jobs/job.html?id=' + encodeURIComponent(j.id));
+        // Static copy (/jobs/<slug>/, Nov 2026): its own canonical is already in
+        // the HTML. On job.html?id= point Google at the static copy when there
+        // is one (listed in /seo-pages.json), else at this URL as before.
+        if (!isStatic) {
+          document.getElementById('canonical').setAttribute('href', 'https://www.mysmatch.com/jobs/job.html?id=' + encodeURIComponent(j.id));
+          fetch('/seo-pages.json').then((r) => r.ok ? r.json() : null).then((m) => {
+            const path = m && m.jobs && m.jobs[j.id];
+            if (path) document.getElementById('canonical').setAttribute('href', 'https://www.mysmatch.com' + path);
+          }).catch(() => {});
+        }
 
         // Oct 2026 redesign: logo, title and facts in the dark hero; text in the sheet.
         const fact = (t) => '<span class="fact">' + esc(t) + '</span>';

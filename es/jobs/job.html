@@ -4,13 +4,17 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- SEO:HEAD — scripts/build-seo-pages.mjs swaps this block for each job's
+       own title, description, canonical, Open Graph and schema.org JobPosting
+       when it writes the static copy at /jobs/<slug>/ (SEO, Nov 2026). -->
 <title>Empleo — MysMatch</title>
 <meta content="Empleo para estudiantes en MysMatch. Postúlate en la app MysMatch." name="description"/>
-<meta content="#0F1020" name="theme-color"/>
 <!-- Unlike events/event.html this page must stay indexable: Google for Jobs
        only lists postings whose detail page can be indexed. The JobPosting
        JSON-LD is injected by the script below once the job has loaded. -->
 <link href="https://www.mysmatch.com/es/jobs/job" id="canonical" rel="canonical"/>
+<!-- /SEO:HEAD -->
+<meta content="#0F1020" name="theme-color"/>
 <link href="/logo-512.png" rel="icon" type="image/png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -87,7 +91,10 @@
 <div class="hero-stack">
 <div class="hero-head">
 <a class="back" href="/es/jobs/">← Todos los empleos</a>
+<!-- SEO:STATE — the static copy puts the job's text here for crawlers
+           that don't run JavaScript; hidden once the live page has loaded. -->
 <div class="center-state" id="state">Cargando empleo…</div>
+<!-- /SEO:STATE -->
 <div hidden="" id="job-head"></div>
 </div>
 </div>
@@ -147,7 +154,10 @@
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const stateEl = document.getElementById('state');
       const jobEl = document.getElementById('job');
-      const id = new URLSearchParams(location.search).get('id');
+      // Static copies (/jobs/<slug>/, Nov 2026) carry the id on <html data-id>;
+      // the old job.html?id= links keep working.
+      const id = document.documentElement.getAttribute('data-id') || new URLSearchParams(location.search).get('id');
+      const isStatic = document.documentElement.hasAttribute('data-id');
 
       if (!id) { stateEl.textContent = 'No se indicó ningún empleo.'; return; }
       if (!window.MM) { stateEl.textContent = 'No se pudo conectar. Inténtalo de nuevo más tarde.'; return; }
@@ -158,7 +168,9 @@
       MM.getJob(id).then((j) => {
         if (!j) { stateEl.innerHTML = 'Este empleo ya no está disponible.<br><a href="/es/jobs/">Ver todos los empleos</a>'; return; }
         render(j);
-        addStructuredData(j);
+        // The static copy already has the JobPosting data in its HTML; adding it
+        // again would give Google two copies of the same posting.
+        if (!isStatic) addStructuredData(j);
       }).catch((err) => { console.error(err); stateEl.textContent = 'No se pudo cargar este empleo.'; });
 
       function render(j) {
@@ -169,7 +181,16 @@
         document.title = j.title + ' at ' + j.company + ' — MysMatch Jobs';
         const metaDesc = document.querySelector('meta[name="description"]');
         if (metaDesc) metaDesc.setAttribute('content', (typeLabel + ' · ' + j.company + (loc ? ' · ' + loc : '') + '. Apply in the MysMatch app.').slice(0, 300));
-        document.getElementById('canonical').setAttribute('href', 'https://www.mysmatch.com/jobs/job.html?id=' + encodeURIComponent(j.id));
+        // Static copy (/jobs/<slug>/, Nov 2026): its own canonical is already in
+        // the HTML. On job.html?id= point Google at the static copy when there
+        // is one (listed in /seo-pages.json), else at this URL as before.
+        if (!isStatic) {
+          document.getElementById('canonical').setAttribute('href', 'https://www.mysmatch.com/jobs/job.html?id=' + encodeURIComponent(j.id));
+          fetch('/seo-pages.json').then((r) => r.ok ? r.json() : null).then((m) => {
+            const path = m && m.jobs && m.jobs[j.id];
+            if (path) document.getElementById('canonical').setAttribute('href', 'https://www.mysmatch.com' + path);
+          }).catch(() => {});
+        }
 
         // Oct 2026 redesign: logo, title and facts in the dark hero; text in the sheet.
         const fact = (t) => '<span class="fact">' + esc(t) + '</span>';

@@ -1,0 +1,46 @@
+# Keeps the static event/job pages, sitemap entries and listing links current
+# (SEO, Nov 2026; see scripts/build-seo-pages.mjs). Runs every 3 hours and can
+# be started by hand (Actions → SEO pages → Run workflow). Commits only when
+# something changed; a failed run changes nothing on the site.
+name: SEO pages
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: seo-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Generate pages
+        run: node scripts/build-seo-pages.mjs
+      - name: Commit and publish if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A events jobs de/events de/jobs fa/events fa/jobs tr/events tr/jobs it/events it/jobs es/events es/jobs sitemap.xml seo-pages.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "SEO pages: refresh events/jobs (automatic)"
+          git push
+          # WHY: pushes made with the workflow token may not start a Pages
+          # build on their own, so ask for one explicitly.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request failed (a push-triggered build may still run)."
