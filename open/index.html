@@ -25,6 +25,12 @@
   a.store { display:block; color:var(--ink); font-weight:600; font-size:15px; padding:12px; border:1.5px solid rgba(127,127,160,.35);
             border-radius:999px; margin-top:10px; text-decoration:none; }
   .later { display:none; }
+  /* Shared profile card (2026-11-30): first name, major, university only. */
+  .person { display:none; margin:4px 0 20px; padding:16px; border-radius:16px; background:var(--bg); }
+  .person .av { width:56px; height:56px; border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center;
+                background:linear-gradient(135deg,#5E5BFF,#E94B9A); color:#fff; font-size:24px; font-weight:700; }
+  .person .nm { font-size:19px; font-weight:700; }
+  .person .st { color:var(--ink2); font-size:14px; margin-top:4px; line-height:1.4; }
 </style>
 </head>
 <body>
@@ -32,6 +38,7 @@
   <img class="logo" src="/logo-512.png" alt="MysMatch">
   <h1 id="t">Opening MysMatch…</h1>
   <p id="s">Your connection requests are waiting in the app.</p>
+  <div class="person" id="person"><div class="av" id="av"></div><div class="nm" id="nm"></div><div class="st" id="st"></div></div>
   <a class="btn" id="open" href="mysmatch://?open=requests">Open the app</a>
   <div class="later" id="stores">
     <p id="n" style="margin-top:12px">Don't have the app on this phone?</p>
@@ -41,6 +48,8 @@
 </main>
 <script>
 (function () {
+  // Public (anon) key, same as js/contact.js — only reaches public RPCs.
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZnZWtpcGFlaHl6aXp3dmFpaWp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY2NzQ2NjUsImV4cCI6MjA4MjI1MDY2NX0.UXBWicDvFtBK9_h826tQRMXMgFqzLnbNvnihWgnieXQ';
   var de = /^de/i.test(navigator.language || '');
   // ?to=accepted&u=<id> comes from "your request was accepted" emails (Nov 2026):
   // the app opens that person's profile. Anything else = connection requests.
@@ -60,12 +69,48 @@
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u)) q += '&user=' + u;
     document.getElementById('s').textContent = 'Your new connection is waiting in the app.';
   }
-  if (de) {
+  // ?to=user&c=<16-hex share code> = a shared profile (2026-11-30). Shows a
+  // small card (first name, major, university — nothing else) and waits for a
+  // tap instead of jumping into the app, so people without the app see who
+  // invited them. The app opens that profile via mysmatch://?open=user&c=…
+  var c = params.get('c') || '';
+  var shared = params.get('to') === 'user' && /^[0-9a-f]{16}$/.test(c);
+  if (shared) {
+    q = 'open=user&c=' + c;
+    document.getElementById('t').textContent = de ? 'Vernetze dich auf MysMatch' : 'Connect on MysMatch';
+    document.getElementById('s').textContent = de ? 'Lerne Kommiliton:innen und Lernpartner:innen kennen.' : 'Meet study partners and classmates.';
+    fetch('https://fgekipaehyzizwvaiijz.supabase.co/rest/v1/rpc/get_shared_profile_public', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
+      body: JSON.stringify({ p_code: c })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+      if (!p || !p.first_name) {
+        document.getElementById('s').textContent = de ? 'Dieses Profil ist nicht verfügbar.' : "This profile isn't available.";
+        return;
+      }
+      // Two-language university names "Main (Other)" → main name only.
+      var uni = (p.university || '').replace(/\s*\(.*\)\s*$/, '');
+      document.getElementById('av').textContent = p.first_name.charAt(0).toUpperCase();
+      document.getElementById('nm').textContent = p.first_name;
+      document.getElementById('st').textContent = [p.major, uni].filter(Boolean).join(' · ');
+      document.getElementById('person').style.display = 'block';
+      document.getElementById('t').textContent = de ? p.first_name + ' ist auf MysMatch' : p.first_name + ' is on MysMatch';
+    }).catch(function () {});
+  }
+  if (de && !shared) {
     document.documentElement.lang = 'de';
     document.getElementById('t').textContent = 'MysMatch wird geöffnet…';
     document.getElementById('s').textContent = accepted ? 'Deine neue Vernetzung wartet in der App.' : profile ? 'Stell dein Profil in der App fertig.' : 'Deine Vernetzungsanfragen warten in der App.';
     document.getElementById('open').textContent = 'App öffnen';
     document.getElementById('n').textContent = 'Du hast die App nicht auf diesem Handy?';
+  }
+  if (de && shared) {
+    document.documentElement.lang = 'de';
+    document.getElementById('open').textContent = 'In MysMatch öffnen';
+    document.getElementById('n').textContent = 'Noch keine App? Hol sie dir hier:';
+  } else if (shared) {
+    document.getElementById('open').textContent = 'Open in MysMatch';
+    document.getElementById('n').textContent = "Don't have the app yet? Get it here:";
   }
   var ua = navigator.userAgent || '';
   var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
@@ -78,10 +123,11 @@
            'S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.mysmatch.app') + ';end';
   }
   document.getElementById('open').href = link;
-  if (android || ios) { setTimeout(function () { window.location.href = link; }, 150); }
-  else { document.getElementById('t').textContent = de ? 'Öffne MysMatch auf deinem Handy' : 'Open MysMatch on your phone'; }
+  // Shared profiles never auto-jump (the card is the point); stores show at once.
+  if ((android || ios) && !shared) { setTimeout(function () { window.location.href = link; }, 150); }
+  else if (!shared) { document.getElementById('t').textContent = de ? 'Öffne MysMatch auf deinem Handy' : 'Open MysMatch on your phone'; }
   // Still here after 2 s → the app probably isn't installed: show the stores.
-  setTimeout(function () { document.getElementById('stores').style.display = 'block'; }, (android || ios) ? 2000 : 0);
+  setTimeout(function () { document.getElementById('stores').style.display = 'block'; }, ((android || ios) && !shared) ? 2000 : 0);
 })();
 </script>
 <!-- Website statistics (Nov 2026): own cookieless counter, replaces Plausible (js/mm.js). -->
