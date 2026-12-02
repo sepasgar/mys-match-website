@@ -876,7 +876,17 @@
   "Which languages is the app available in?": "اپ به چه زبان‌هایی است؟",
   "English, German, Italian, Spanish, Turkish and Persian.": "انگلیسی، آلمانی، ایتالیایی، اسپانیایی، ترکی و فارسی.",
   "Your data stays yours": "داده‌هایت مال خودت است",
-  "We never sell your information or share it with third parties.": "ما هرگز اطلاعاتت را نمی‌فروشیم و با دیگران به اشتراک نمی‌گذاریم."
+  "We never sell your information or share it with third parties.": "ما هرگز اطلاعاتت را نمی‌فروشیم و با دیگران به اشتراک نمی‌گذاریم.",
+  "Season 01 · Closed": "فصل ۰۱ · پایان‌یافته",
+  "Your entries ↓": "آثار تو ↓",
+  "Submissions closed · 1 Dec 2026": "مهلت ارسال تمام شد · ۱ دسامبر ۲۰۲۶",
+  "Thank you to everyone who took part.": "از همه‌ی کسانی که شرکت کردند سپاسگزاریم.",
+  "/ Your entries": "/ آثار تو",
+  "Submissions closed.": "مهلت ارسال تمام شد.",
+  "Sent an entry? Sign in to follow its status. <a href=\"/challenge/rules.html\">Rules &amp; privacy</a>": "اثری فرستاده‌ای؟ وارد شو تا وضعیتش را ببینی. <a href=\"/challenge/rules.html\">قوانین و حریم خصوصی</a>",
+  "Sign in with the account you used to send your entry and follow its status until we announce the results. Already use the MysMatch app? Sign in with the same email and password.": "با حسابی که اثرت را با آن فرستادی وارد شو و تا اعلام نتایج وضعیتش را دنبال کن. از اپ MysMatch استفاده می‌کنی؟ با همان ایمیل و رمز عبور وارد شو.",
+  "Write a scenario, design a post or film a video for MysMatch — as if you were already our social media manager. Submissions closed on 1 December 2026.": "برای MysMatch یک سناریو بنویس، یک پست طراحی کن یا یک ویدیو بساز — انگار همین حالا مدیر شبکه‌های اجتماعی ما هستی. مهلت ارسال در ۱ دسامبر ۲۰۲۶ تمام شد.",
+  "Make our feed. Join the team. Submissions closed on 1 December 2026.": "فید ما را بساز. به تیم بپیوند. مهلت ارسال در ۱ دسامبر ۲۰۲۶ تمام شد."
  },
  "js": {
   "Open registration": "ثبت‌نام باز است",

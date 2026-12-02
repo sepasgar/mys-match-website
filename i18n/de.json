@@ -876,7 +876,17 @@
   "Which languages is the app available in?": "In welchen Sprachen gibt es die App?",
   "English, German, Italian, Spanish, Turkish and Persian.": "Englisch, Deutsch, Italienisch, Spanisch, Türkisch und Persisch.",
   "Your data stays yours": "Deine Daten gehören dir",
-  "We never sell your information or share it with third parties.": "Wir verkaufen deine Daten nie und geben sie nicht an Dritte weiter."
+  "We never sell your information or share it with third parties.": "Wir verkaufen deine Daten nie und geben sie nicht an Dritte weiter.",
+  "Season 01 · Closed": "Season 01 · Beendet",
+  "Your entries ↓": "Deine Beiträge ↓",
+  "Submissions closed · 1 Dec 2026": "Einreichung beendet · 1. Dez. 2026",
+  "Thank you to everyone who took part.": "Danke an alle, die mitgemacht haben.",
+  "/ Your entries": "/ Deine Beiträge",
+  "Submissions closed.": "Einreichung beendet.",
+  "Sent an entry? Sign in to follow its status. <a href=\"/challenge/rules.html\">Rules &amp; privacy</a>": "Beitrag geschickt? Melde dich an, um seinen Status zu sehen. <a href=\"/challenge/rules.html\">Regeln &amp; Datenschutz</a>",
+  "Sign in with the account you used to send your entry and follow its status until we announce the results. Already use the MysMatch app? Sign in with the same email and password.": "Melde dich mit dem Konto an, mit dem du deinen Beitrag geschickt hast, und verfolge seinen Status, bis wir die Ergebnisse bekanntgeben. Du nutzt schon die MysMatch-App? Melde dich mit derselben E-Mail und demselben Passwort an.",
+  "Write a scenario, design a post or film a video for MysMatch — as if you were already our social media manager. Submissions closed on 1 December 2026.": "Schreib ein Szenario, gestalte einen Post oder dreh ein Video für MysMatch – als wärst du schon unser Social-Media-Manager. Die Einreichung endete am 1. Dezember 2026.",
+  "Make our feed. Join the team. Submissions closed on 1 December 2026.": "Gestalte unseren Feed. Werde Teil des Teams. Die Einreichung endete am 1. Dezember 2026."
  },
  "js": {
   "Open registration": "Anmeldung offen",

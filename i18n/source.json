@@ -1,6 +1,6 @@
 {
  "text": {
-  "MysMatch — Do Not Study Alone": [
+  "MysMatch — Find Study Partners &amp; Classmates at Your University": [
    "index.html"
   ],
   "MysMatch": [
@@ -272,16 +272,71 @@
   "Verify your phone number by SMS to get a verified badge on your profile. Phone verification is required to create events — keeping the community trustworthy.": [
    "index.html"
   ],
-  "End-to-end privacy": [
+  "Your data stays yours": [
    "index.html"
   ],
-  "Your data stays yours. We never sell your information or share it with third parties.": [
+  "We never sell your information or share it with third parties.": [
    "index.html"
   ],
   "Zero tolerance": [
    "index.html"
   ],
   "Harassment, hate speech, and inappropriate behavior result in immediate account removal.": [
+   "index.html"
+  ],
+  "/ FAQ": [
+   "index.html"
+  ],
+  "Questions <span class=\"dim\">&amp; answers.</span>": [
+   "index.html"
+  ],
+  "What is MysMatch?": [
+   "index.html"
+  ],
+  "MysMatch is a free app for university students. It helps you find study partners and classmates in your own program and semester, and shows student events, perks and student jobs in your city.": [
+   "index.html"
+  ],
+  "Is MysMatch free?": [
+   "index.html",
+   "support/index.html"
+  ],
+  "Yes. MysMatch is free on iPhone and Android. Student perks from local partners are free to use as well.": [
+   "index.html"
+  ],
+  "How do I find study partners in my course?": [
+   "index.html"
+  ],
+  "Sign up with your university, program and study level. MysMatch then shows you students from the same program and level, so you can send a connection request and start chatting once it is accepted.": [
+   "index.html"
+  ],
+  "Is MysMatch a dating app?": [
+   "index.html"
+  ],
+  "No. MysMatch is for studying and meeting classmates: finding study partners, sharing notes, preparing for exams together and going to student events.": [
+   "index.html"
+  ],
+  "Which universities and cities does MysMatch work in?": [
+   "index.html"
+  ],
+  "Students from any university can join. MysMatch is most active at RWTH Aachen, and the app lists student events and perks in cities such as Aachen, Milan, Dresden, Berlin, Darmstadt and Bologna. <a href=\"/events/\">See upcoming events</a>.": [
+   "index.html"
+  ],
+  "Who can see my profile?": [
+   "index.html"
+  ],
+  "Only people signed in to the app. If you or a connection share your profile link, anyone who opens it without the app sees only your first name, program and university. You can hide your profile at any time, and you decide who you connect with.": [
+   "index.html"
+  ],
+  "Can student associations and companies post on MysMatch?": [
+   "index.html"
+  ],
+  "Yes. Student associations, companies and local businesses can create an organization account to post events, student jobs and perks. <a href=\"/organizations/\">For organizations</a>.": [
+   "index.html"
+  ],
+  "Which languages is the app available in?": [
+   "index.html"
+  ],
+  "English, German, Italian, Spanish, Turkish and Persian.": [
    "index.html"
   ],
   "Ready to find your <span style=\"color:var(--violet-soft)\">study partners and classmates?</span>": [
@@ -598,29 +653,10 @@
    "dashboard.html",
    "impressum/index.html"
   ],
-  "Close": [
-   "index.html",
-   "events/event.html"
-  ],
-  "Golden ticket": [
-   "index.html"
-  ],
-  "Ideation Challenge · Season 01": [
-   "index.html"
-  ],
-  "Participate in the competition, join our team!": [
-   "index.html"
-  ],
-  "Write a scenario, design a post or film a video for MysMatch. The best entries are invited to interview. Submissions close 1 December 2026.": [
-   "index.html"
-  ],
-  "Join the challenge →": [
-   "index.html"
-  ],
-  "Maybe later": [
-   "index.html"
-  ],
   "MysMatch helps university students find study partners and classmates in their own program and semester, plus campus events and student jobs. Free.": [
+   "index.html"
+  ],
+  "MysMatch — Do Not Study Alone": [
    "index.html"
   ],
   "Find study partners and classmates in your own program and semester, plus campus events and student jobs. Free.": [
@@ -809,6 +845,9 @@
    "events/event.html"
   ],
   "By registering you agree to our <a href=\"/terms/\">Terms</a> and <a href=\"/privacy-policy/\">Privacy Policy</a>. We'll share your details with the event organizer.": [
+   "events/event.html"
+  ],
+  "Close": [
    "events/event.html"
   ],
   "Download the app to be informed about all events — and much more": [
@@ -1161,9 +1200,6 @@
   "Disable notifications in your device settings (iOS: Settings → Notifications → MysMatch; Android: Settings → Apps → MysMatch → Notifications). You can also manage preferences inside the app under Settings.": [
    "support/index.html"
   ],
-  "Is MysMatch free?": [
-   "support/index.html"
-  ],
   "Yes, MysMatch is free to download and use for core connection and messaging features.": [
    "support/index.html"
   ],
@@ -1287,7 +1323,7 @@
    "terms/index.html",
    "impressum/index.html"
   ],
-  "Last updated: November 23, 2026": [
+  "Last updated: November 30, 2026": [
    "privacy-policy/index.html"
   ],
   "1. Controller and Contact Information": [
@@ -1439,6 +1475,9 @@
    "privacy-policy/index.html"
   ],
   "When you apply for a job, your CV, your answers, and your profile name and photo are shared only with the organization that posted that job. CVs are stored in private storage and are not visible to any other user": [
+   "privacy-policy/index.html"
+  ],
+  "<strong>Shared profile links:</strong> you can share your own profile, and your connections can share yours, as a link or QR code. Anyone who opens such a link without the app sees only your first name, major and university, never your photo, last name or other details; app users see your profile as usual. Links use a random code, not your user ID. You can switch off \"Connections can share my profile\" in the app at any time and reset your link so old links and QR codes stop working. Hidden and deleted profiles cannot be opened through a link. Legal basis: Art. 6(1)(f) GDPR (our legitimate interest in letting students invite classmates)": [
    "privacy-policy/index.html"
   ],
   "b) With service providers (data processors):": [
@@ -2107,14 +2146,13 @@
   "Creator Challenge — MysMatch": [
    "challenge/index.html"
   ],
-  "Submit entry": [
-   "challenge/index.html",
-   "challenge/rules.html"
+  "Your entries": [
+   "challenge/index.html"
   ],
   "/ Creator Challenge": [
    "challenge/index.html"
   ],
-  "Season 01 · Open": [
+  "Season 01 · Closed": [
    "challenge/index.html"
   ],
   "Make our feed.<br/><span class=\"grad-text\">Join the team.</span>": [
@@ -2123,25 +2161,16 @@
   "Write a scenario, design a post or film a video for MysMatch — as if you were already our social media manager. The strongest entries are invited to interview.": [
    "challenge/index.html"
   ],
-  "Submit your entry ↓": [
+  "Your entries ↓": [
    "challenge/index.html"
   ],
   "Get inspired": [
    "challenge/index.html"
   ],
-  "Submissions close · 1 Dec 2026": [
+  "Submissions closed · 1 Dec 2026": [
    "challenge/index.html"
   ],
-  "Days": [
-   "challenge/index.html"
-  ],
-  "Hours": [
-   "challenge/index.html"
-  ],
-  "Min": [
-   "challenge/index.html"
-  ],
-  "Sec": [
+  "Thank you to everyone who took part.": [
    "challenge/index.html"
   ],
   "/ The brief": [
@@ -2191,9 +2220,6 @@
    "challenge/index.html"
   ],
   "A written script, scene by scene": [
-   "challenge/index.html"
-  ],
-  "Enter this track →": [
    "challenge/index.html"
   ],
   "Static/Video": [
@@ -2268,13 +2294,13 @@
   "<small>LinkedIn</small><b>MysMatch</b>": [
    "challenge/index.html"
   ],
-  "/ Submit your entry": [
+  "/ Your entries": [
    "challenge/index.html"
   ],
-  "Your move.": [
+  "Submissions closed.": [
    "challenge/index.html"
   ],
-  "Takes about five minutes. Fields marked * are required. <a href=\"/challenge/rules.html\">Rules &amp; privacy</a>": [
+  "Sent an entry? Sign in to follow its status. <a href=\"/challenge/rules.html\">Rules &amp; privacy</a>": [
    "challenge/index.html"
   ],
   "Loading…": [
@@ -2293,7 +2319,7 @@
   "Create your account to enter.": [
    "challenge/index.html"
   ],
-  "An account lets you send entries, upload files, and follow your status until we announce the results. Already use the MysMatch app? Sign in with the same email and password.": [
+  "Sign in with the account you used to send your entry and follow its status until we announce the results. Already use the MysMatch app? Sign in with the same email and password.": [
    "challenge/index.html"
   ],
   "Create account": [
@@ -2341,9 +2367,6 @@
    "challenge/index.html"
   ],
   "Open judging dashboard →": [
-   "challenge/index.html"
-  ],
-  "Your entries": [
    "challenge/index.html"
   ],
   "Entry received": [
@@ -2512,13 +2535,16 @@
   "Challenge rules": [
    "challenge/index.html"
   ],
-  "Write a scenario, design a post or film a video for MysMatch — as if you were already our social media manager. Submissions close 1 December 2026.": [
+  "Write a scenario, design a post or film a video for MysMatch — as if you were already our social media manager. Submissions closed on 1 December 2026.": [
    "challenge/index.html"
   ],
-  "Make our feed. Join the team. Submissions close 1 December 2026.": [
+  "Make our feed. Join the team. Submissions closed on 1 December 2026.": [
    "challenge/index.html"
   ],
   "Creator Challenge rules &amp; privacy — MysMatch": [
+   "challenge/rules.html"
+  ],
+  "Submit entry": [
    "challenge/rules.html"
   ],
   "/ Creator Challenge · Season 01": [
@@ -2728,10 +2754,6 @@
   ]
  },
  "js": {
-  "Escape": [
-   "index.html",
-   "events/event.html"
-  ],
   "Europe/Berlin": [
    "index.html",
    "events/index.html",
@@ -2896,7 +2918,7 @@
   "<a class=\"ev-card": [
    "events/index.html"
   ],
-  "\" data-reveal href=\"/events/event.html?id=": [
+  "\" data-reveal href=\"": [
    "events/index.html"
   ],
   "<div class=\"ev-top": [
@@ -2931,6 +2953,9 @@
   ],
   "Could not load events.": [
    "events/index.html"
+  ],
+  "Escape": [
+   "events/event.html"
   ],
   "No event specified.": [
    "events/event.html"
@@ -3129,7 +3154,7 @@
   "<span class=\"logo-tile\" style=\"background:": [
    "jobs/index.html"
   ],
-  "<a class=\"row\" data-reveal href=\"/jobs/job.html?id=": [
+  "<a class=\"row\" data-reveal href=\"": [
    "jobs/index.html"
   ],
   "<div class=\"row-l\">": [
@@ -3259,9 +3284,6 @@
    "challenge/index.html"
   ],
   "YouTube": [
-   "challenge/index.html"
-  ],
-  "Season 01 · Closed": [
    "challenge/index.html"
   ],
   "Create account →": [
