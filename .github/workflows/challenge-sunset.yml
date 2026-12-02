@@ -1,0 +1,75 @@
+# One-time job (owner, 2026-12-02): on 1 Jan 2027 remove the gold
+# "Ideation Challenge" links (top bar, footer, /links card) from the whole site.
+# The challenge closed on 1 Dec 2026; /challenge/ itself stays online.
+#
+# WHY 1–7 Jan: GitHub can skip a scheduled run under load, so it retries daily
+# for a week. Once the links are gone the script changes nothing and the job
+# ends without a commit, so it is harmless in later years too; delete this
+# file whenever convenient (the workflow token can't delete it by itself).
+# Can also be started by hand: Actions → Challenge sunset → Run workflow.
+name: Challenge sunset
+
+on:
+  schedule:
+    - cron: '0 6 1-7 1 *'   # 06:00 UTC = 07:00 Berlin, 1–7 January
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+# Same group as the SEO pages job so the two never push at the same time.
+concurrency:
+  group: seo-pages
+  cancel-in-progress: false
+
+jobs:
+  sunset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Not before 1 Jan 2027
+        id: when
+        run: |
+          # WHY: a hand-started run before the date must not remove anything early.
+          if [ "$(TZ=Europe/Berlin date +%Y%m%d)" -lt 20270101 ]; then
+            echo "Too early ($(TZ=Europe/Berlin date)); nothing to do."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.when.outputs.go == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.when.outputs.go == 'true'
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        if: steps.when.outputs.go == 'true'
+        with:
+          node-version: '20'
+      - name: Remove the links, rebuild translations and event/job pages
+        if: steps.when.outputs.go == 'true'
+        run: |
+          pip install beautifulsoup4
+          python scripts/sunset-challenge-links.py
+          python i18n/build.py build
+          node scripts/build-seo-pages.mjs
+          # Final check after both builds: no gold link may come back.
+          python scripts/sunset-challenge-links.py
+      - name: Commit and publish if changed
+        if: steps.when.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Already done."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Ideation Challenge: remove gold nav/footer links and /links card (scheduled for 1 Jan 2027)"
+          git push
+          # Same as the SEO job: workflow-token pushes may not start a Pages build.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request failed (a push-triggered build may still run)."
