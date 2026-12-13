@@ -369,16 +369,6 @@
   <!-- SEO:GENERATED — one URL per upcoming event and open job, rewritten by
        scripts/build-seo-pages.mjs (GitHub Action, every 3 hours). Don't edit by hand. -->
   <url>
-    <loc>https://www.mysmatch.com/events/offline-friend-speed-dating-004fc816/</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.mysmatch.com/events/christmas-mixology-class-aperitivo-de24ab67/</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.mysmatch.com/events/burraco-mulled-wine-at-ostello-bello-3363311f/</loc>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
